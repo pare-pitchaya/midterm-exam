@@ -6,6 +6,6 @@ export function useNotes() {
     queryKey: ["notes"],
     queryFn: getNotes,
     //staleTime: Infinity, //Use memory in browser if want to see data in other browser you must to refresh or set staleTime
-    // staleTime: 100000,
+    staleTime: 100000,
   });
 }
