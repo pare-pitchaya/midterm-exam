@@ -15,10 +15,10 @@ export default function NoteList() {
   if (noteArr.length === 0)
     return <p className="text-center">No todos found</p>;
   return (
-    <div>
+    <main className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {noteArr.map((note) => (
         <NoteItem key={note.id} {...note} />
       ))}
-    </div>
+    </main>
   );
 }

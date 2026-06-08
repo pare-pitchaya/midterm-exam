@@ -1,8 +1,10 @@
-import { createBrowserRouter } from "react-router";
-import HomePage from "../pages/HomePage";
-import CreateNotePage from "../pages/CreateNotePage";
+import { createBrowserRouter, Navigate, Outlet } from "react-router";
+import { noteRoute } from "./noteRoute";
 
 export const router = createBrowserRouter([
-  { path: "/", element: <HomePage /> },
-  { path: "/create", element: <CreateNotePage /> },
+  {
+    path: "/",
+    element: <Outlet />,
+    children: [{ index: true, element: <Navigate to="/notes" /> }, noteRoute],
+  },
 ]);

@@ -1,23 +1,34 @@
 import React from "react";
 import { useNotes } from "../hooks/useNote";
 import { Link } from "react-router";
+import { formatDate } from "../utils/formatDate";
+import { NotebookPen } from "lucide-react";
+import { PenLine } from "lucide-react";
 
-export default function NoteItem({ id, title, content }) {
+export default function NoteItem({ id, title, content, updatedAt }) {
   return (
-    <div>
-      <article className="flex flex-col justify-between items-start border rounded-lg px-4 py-2.5">
-        <span className="flex flex-row gap-80">
-          <div>
-            <h4>Note</h4>
-          </div>
-          <div>
-            <Link>Edit</Link>
-            <button>Delete</button>
+    <div className="flex flex-col gap-3 border border-gray-400 p-4 border-l-4 border-l-green-700 rounded-lg">
+      <article>
+        <span className="flex-1">
+          <div className="flex justify-between">
+            <h4 className="flex items-center gap-2 text-sm text-green-800 font-extrabold">
+              <NotebookPen size={20} />
+              Note
+            </h4>
+            <div className="flex gap-4">
+              <Link
+                to={`/notes/${id}/edit`}
+                className="border border-gray-300 rounded-lg p-2"
+              >
+                <PenLine size={20} />
+              </Link>
+              <button>Delete</button>
+            </div>
           </div>
         </span>
-        <h2>Title{title}</h2>
-        <p>Content{content}</p>
-        <p>Create Date</p>
+        <h2 className="font-bold text-lg">{title}</h2>
+        <p className="text-gray-600">{content}</p>
+        <small>Updated {formatDate(updatedAt)}</small>
       </article>
     </div>
   );

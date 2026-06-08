@@ -11,7 +11,7 @@ export default function CreateNoteElement() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (title.trim() === "") return;
-    create.mutate({ title });
+    create.mutate({ title, content });
     navigate("/");
   };
 
