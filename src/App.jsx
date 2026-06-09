@@ -4,12 +4,9 @@ import { router } from "./routes/route";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 export default function App() {
-  const queryClient = new QueryClient();
   return (
     <div>
-      <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />
-      </QueryClientProvider>
+      <RouterProvider router={router} />
     </div>
   );
 }

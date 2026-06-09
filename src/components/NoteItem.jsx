@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { formatDate } from "../utils/formatDate";
 import { NotebookPen } from "lucide-react";
 import { PenLine } from "lucide-react";
+import DeleteNoteButton from "./buttons/DeleteNoteButton";
 
 export default function NoteItem({ id, title, content, updatedAt }) {
   return (
@@ -22,7 +23,7 @@ export default function NoteItem({ id, title, content, updatedAt }) {
               >
                 <PenLine size={20} />
               </Link>
-              <button>Delete</button>
+              <DeleteNoteButton noteId={id} />
             </div>
           </div>
         </span>
